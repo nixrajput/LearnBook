@@ -68,7 +68,7 @@ Read → Highlight → Flashcard → Review → Remember
 | **AI Quiz**                 | Auto-generated quizzes (multiple choice, true/false, short answer).         |
 | **AI Study Sessions**       | Interactive Socratic sessions that identify weak areas.                     |
 | **AI Flashcard Generation** | Generate flashcards from highlights, notes, or chapter content.             |
-| **Multi-Provider Routing**  | OpenAI, Anthropic, Google — auto-routes by task, user-switchable.           |
+| **Multi-Provider Routing**  | OpenAI, Anthropic, Google - auto-routes by task, user-switchable.           |
 | **Token-Based Credits**     | Plan-gated AI access with credit tracking and usage analytics.              |
 
 ### Flashcards & Spaced Repetition
@@ -128,7 +128,7 @@ Read → Highlight → Flashcard → Review → Remember
 | **Framework**  | Next.js 16 (App Router, Turbopack, Server Components) |
 | **UI**         | React 19 + Tailwind CSS + shadcn/ui (Radix UI)        |
 | **Database**   | SQLite via Prisma ORM 7 (better-sqlite3 adapter)      |
-| **Auth**       | Auth.js v5 (NextAuth) — Google + GitHub OAuth         |
+| **Auth**       | Auth.js v5 (NextAuth) - Google + GitHub OAuth         |
 | **Payments**   | Stripe (checkout, webhooks, customer portal)          |
 | **AI**         | Vercel AI SDK v7 (OpenAI, Anthropic, Google)          |
 | **Flashcards** | ts-fsrs (Free Spaced Repetition Scheduler)            |
@@ -143,7 +143,7 @@ Read → Highlight → Flashcard → Review → Remember
 
 ## Screenshots
 
-> **Add screenshots here** — Replace the placeholders below with actual screenshots from your running app.
+> **Add screenshots here** - Replace the placeholders below with actual screenshots from your running app.
 
 | Dashboard                                    | Reader                                 | Flashcards                                     |
 | -------------------------------------------- | -------------------------------------- | ---------------------------------------------- |
@@ -312,13 +312,13 @@ PlanConfig / Offer / OfferRedemption (billing)
 
 ### Key Design Decisions
 
-- **Server Components by default** — pages fetch data directly from Prisma with no API overhead.
-- **Client components pushed down** — only interactive elements (reader toolbar, notes panel, AI chat, flashcard viewer) are client-side.
-- **userId always from session** — never from request body. Every API route calls `requireApiSession()`.
-- **Plan limits enforced server-side** — `checkPlanLimit()` runs before every create operation.
-- **AI credits reserve-then-reconcile** — atomic reservation before LLM call, actual cost reconciled after.
-- **FSRS for spaced repetition** — modern algorithm that adapts per-card and per-user.
-- **Defense-in-depth for admin** — proxy check + layout guard + `requireAdmin()` DB role check in every API route. The upload routes (`api/content/upload`, `api/admin/courses`) skip the proxy, so the proxy does not buffer their bodies. They check the session and `Content-Length` before they read the body.
+- **Server Components by default** - pages fetch data directly from Prisma with no API overhead.
+- **Client components pushed down** - only interactive elements (reader toolbar, notes panel, AI chat, flashcard viewer) are client-side.
+- **userId always from session** - never from request body. Every API route calls `requireApiSession()`.
+- **Plan limits enforced server-side** - `checkPlanLimit()` runs before every create operation.
+- **AI credits reserve-then-reconcile** - atomic reservation before LLM call, actual cost reconciled after.
+- **FSRS for spaced repetition** - modern algorithm that adapts per-card and per-user.
+- **Defense-in-depth for admin** - proxy check + layout guard + `requireAdmin()` DB role check in every API route. The upload routes (`api/content/upload`, `api/admin/courses`) skip the proxy, so the proxy does not buffer their bodies. They check the session and `Content-Length` before they read the body.
 
 ### Three-Tier Plan Structure
 
@@ -329,9 +329,9 @@ PlanConfig / Offer / OfferRedemption (billing)
 | **Flashcard Decks**   | 3 (100 cards)       | Unlimited                 | Unlimited              |
 | **Study Groups**      | Join 1              | Create 2, join 5          | Create 10 (50 members) |
 | **Analytics**         | Basic               | Full + goals              | Advanced + forecasts   |
-| **Knowledge Graph**   | —                   | View only                 | Full                   |
-| **AI Study Sessions** | —                   | Yes                       | Yes                    |
-| **Export**            | —                   | Markdown                  | All formats            |
+| **Knowledge Graph**   | -                   | View only                 | Full                   |
+| **AI Study Sessions** | -                   | Yes                       | Yes                    |
+| **Export**            | -                   | Markdown                  | All formats            |
 
 ---
 
@@ -400,7 +400,7 @@ npm run dev
 
 ```bash
 npm test
-# 41 test files, 341 tests — validators, FSRS, AI routing, security patterns, components
+# 41 test files, 341 tests - validators, FSRS, AI routing, security patterns, components
 ```
 
 ---
@@ -427,8 +427,8 @@ Please read [SECURITY.md](SECURITY.md) for the responsible disclosure policy.
 
 This project is **source-available** under a [custom license](LICENSE).
 
-- **Non-commercial use** (personal, educational, research) — free and unrestricted.
-- **Commercial use** — requires written permission from the author.
+- **Non-commercial use** (personal, educational, research) - free and unrestricted.
+- **Commercial use** - requires written permission from the author.
 
 Contact **nixrajput@gmail.com** for commercial licensing inquiries.
 

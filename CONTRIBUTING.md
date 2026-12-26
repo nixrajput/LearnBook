@@ -11,7 +11,7 @@ git clone https://github.com/nixrajput/LearnBook.git
 cd LearnBook
 npm install
 cp app/.env.example app/.env
-# Edit app/.env — set OAuth credentials (Google + GitHub)
+# Edit app/.env - set OAuth credentials (Google + GitHub)
 npm run db:push
 npm run db:seed
 npm run dev
@@ -48,16 +48,16 @@ learnbook/
 
 ### Code Style
 
-- **TypeScript strict mode** — no `any` without `eslint-disable` comment.
-- **Prettier + ESLint** — run `npm run lint:fix && npm run format` before committing.
-- **Imports** — use `@/` path aliases (e.g., `@/lib/db`, `@/components/ui/button`).
+- **TypeScript strict mode** - no `any` without `eslint-disable` comment.
+- **Prettier + ESLint** - run `npm run lint:fix && npm run format` before committing.
+- **Imports** - use `@/` path aliases (e.g., `@/lib/db`, `@/components/ui/button`).
 
 ### Component Patterns
 
-- **Server Components by default** — only add `"use client"` when you need interactivity or browser APIs.
-- **Push client boundaries down** — wrap only the interactive part, not the whole page.
-- **shadcn/ui for UI primitives** — don't build custom buttons, dialogs, etc. from scratch.
-- **Confirm dialogs for destructive actions** — use `<ConfirmDialog>` from `@/components/shared/confirm-dialog`.
+- **Server Components by default** - only add `"use client"` when you need interactivity or browser APIs.
+- **Push client boundaries down** - wrap only the interactive part, not the whole page.
+- **shadcn/ui for UI primitives** - don't build custom buttons, dialogs, etc. from scratch.
+- **Confirm dialogs for destructive actions** - use `<ConfirmDialog>` from `@/components/shared/confirm-dialog`.
 
 ### API Route Patterns
 
@@ -77,9 +77,9 @@ if (limitError) return limitError;
 
 ### Database
 
-- **Prisma ORM** — schema at `app/prisma/schema.prisma`.
-- **snake_case in DB** — use `@map()` and `@@map()` for column/table names.
-- **camelCase in TypeScript** — Prisma handles the mapping.
+- **Prisma ORM** - schema at `app/prisma/schema.prisma`.
+- **snake_case in DB** - use `@map()` and `@@map()` for column/table names.
+- **camelCase in TypeScript** - Prisma handles the mapping.
 - After schema changes: `npm run db:push && npm run db:generate`.
 
 ### Testing
@@ -92,9 +92,9 @@ npm test -- --watch         # Watch mode
 npm test -- --run slugs     # Run specific test file
 ```
 
-- **Unit tests** — pure logic (validators, credit calculations, FSRS scheduling).
-- **Integration tests** — mocked DB + auth (API route patterns, plan limits).
-- **Component tests** — `@testing-library/react` with `jsdom` environment.
+- **Unit tests** - pure logic (validators, credit calculations, FSRS scheduling).
+- **Integration tests** - mocked DB + auth (API route patterns, plan limits).
+- **Component tests** - `@testing-library/react` with `jsdom` environment.
 
 ### i18n / Translations
 
@@ -132,13 +132,13 @@ Types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`.
 
 ## Areas Open for Contribution
 
-- **Translations** — Add new languages by creating `messages/<lang>.json`.
-- **EPUB parsing** — Binary EPUB support (ZIP extraction) is a placeholder. Needs `adm-zip` integration.
-- **Rate limiting** — Upstash Redis integration (deferred from Phase 5).
-- **Anki export** — Export flashcard decks as `.apkg` files.
-- **Real-time groups** — WebSocket support for live discussion updates.
-- **Additional AI providers** — More provider integrations via AI SDK.
-- **Bug fixes and tests** — Always welcome.
+- **Translations** - Add new languages by creating `messages/<lang>.json`.
+- **EPUB parsing** - Binary EPUB support (ZIP extraction) is a placeholder. Needs `adm-zip` integration.
+- **Rate limiting** - Upstash Redis integration (deferred from Phase 5).
+- **Anki export** - Export flashcard decks as `.apkg` files.
+- **Real-time groups** - WebSocket support for live discussion updates.
+- **Additional AI providers** - More provider integrations via AI SDK.
+- **Bug fixes and tests** - Always welcome.
 
 ---
 

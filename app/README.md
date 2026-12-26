@@ -1,19 +1,19 @@
-# LearnBook — Reader App
+# LearnBook - Reader App
 
-A production-quality personal learning app for reading, annotating, and tracking progress through study notes. Supports multiple courses — notes, bookmarks, and progress are stored per-course and visible across all courses.
+A production-quality personal learning app for reading, annotating, and tracking progress through study notes. Supports multiple courses - notes, bookmarks, and progress are stored per-course and visible across all courses.
 
 ## Features
 
-- **Multi-course dashboard** — stats and progress for the active course, all seeded courses listed with completion %
-- **Docs-style reader** — chapter sidebar, nested table of contents, reading progress bar
-- **Notes panel** — per-chapter notes with autosave, edit, delete; browsable across all courses
-- **Bookmarks** — save any chapter or section; all bookmarks grouped by course
-- **Search** — full-text search across chapters, sections, and personal notes (⌘K)
-- **Reading progress** — scroll position saved per chapter, restored on return
-- **Export / Import** — portable JSON backup of all notes, bookmarks, highlights, and progress
-- **Reader settings** — font size, line width, font family, light/dark/system theme
-- **Keyboard navigation** — `j`/`k` next/prev chapter, `n` notes, `[`/`]` sidebars, `⌘K` search
-- **Responsive** — desktop split-view, mobile-friendly layouts
+- **Multi-course dashboard** - stats and progress for the active course, all seeded courses listed with completion %
+- **Docs-style reader** - chapter sidebar, nested table of contents, reading progress bar
+- **Notes panel** - per-chapter notes with autosave, edit, delete; browsable across all courses
+- **Bookmarks** - save any chapter or section; all bookmarks grouped by course
+- **Search** - full-text search across chapters, sections, and personal notes (⌘K)
+- **Reading progress** - scroll position saved per chapter, restored on return
+- **Export / Import** - portable JSON backup of all notes, bookmarks, highlights, and progress
+- **Reader settings** - font size, line width, font family, light/dark/system theme
+- **Keyboard navigation** - `j`/`k` next/prev chapter, `n` notes, `[`/`]` sidebars, `⌘K` search
+- **Responsive** - desktop split-view, mobile-friendly layouts
 
 ## Tech stack
 
@@ -115,9 +115,9 @@ All user data (notes, bookmarks, highlights, progress, streaks) is scoped by `co
 
 ### Server vs client components
 
-- All pages are **server components** — data is fetched directly from Prisma with no API overhead.
+- All pages are **server components** - data is fetched directly from Prisma with no API overhead.
 - Client components are scoped to interactive features: reader toolbar, notes panel, progress bar, search dialog, keyboard handler, scroll restoration, preferences form.
-- MDX content is rendered server-side — zero client JS for content.
+- MDX content is rendered server-side - zero client JS for content.
 
 ### Reading progress flow
 

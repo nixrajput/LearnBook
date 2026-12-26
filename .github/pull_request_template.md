@@ -17,7 +17,7 @@
 
 ## Testing
 
-- [ ] Ran `npm run dev` locally — no regressions
+- [ ] Ran `npm run dev` locally - no regressions
 - [ ] Checked on mobile viewport
 - [ ] Checked dark mode (if UI change)
 - [ ] DB seeding still works (if schema/seed changed)
