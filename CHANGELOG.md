@@ -2,6 +2,12 @@
 
 All notable changes to LearnBook are documented here.
 
+## [0.2.6] - 2026-12-27
+
+### Changed
+
+- The Code of Conduct and the sponsor links now come from the shared `nixrajput/.github` repo.
+
 ## [0.2.5] - 2026-12-26
 
 ### Fixed
