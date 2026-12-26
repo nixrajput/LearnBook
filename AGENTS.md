@@ -34,7 +34,7 @@ npm run build
 Run these before you call a change done. CI runs the same ones.
 
 - The tests need no settings and no server. Tests that need a database create a temporary SQLite file with `useTestDatabase`.
-- `npm run build` needs `DATABASE_URL` and a database with the current schema, because it prerenders pages that query Prisma. CI uses `DATABASE_URL="file:./ci.db"` and runs `npm run db:push` first.
+- `npm run build` passes without `DATABASE_URL` and without a database. It then logs Prisma errors such as "The table `main.users` does not exist", because Next.js runs some pages that query Prisma during the build. CI sets `DATABASE_URL="file:./ci.db"` and runs `npm run db:push` first, so the tables exist there.
 - A relative path in `DATABASE_URL` starts at `app/prisma/`, not at the working directory. `app/src/lib/sqlite-url.ts` does this.
 - The parser tests for a real course are skipped if its file is missing.
 
@@ -49,7 +49,7 @@ The tests cover most of these rules. Never weaken a test to make a change pass.
 3. **Admin rights come from the database.** `requireAdmin` reads the role again on each request.
 4. **Use `readableCourseWhere`** for each query that lets a user read a course. Uploaded courses are private to the person who uploaded them.
 5. **`/api/auth/session` returns only chosen fields.** The `session` callback in `auth.ts` builds them by hand, because Auth.js passes the session token and the whole user row, with the Stripe ids.
-6. **Uploaded and imported text is not trusted.** The reader parses it as plain Markdown (`plainMarkdown`), never as MDX. `snippet` escapes it before the search dialog shows it as HTML.
+6. **Text from users' files and from web pages is not trusted.** The reader shows a course as plain Markdown (`plainMarkdown`), which drops raw HTML, only if the course has a `contentSource` row. `api/content/upload` and `api/content/import-url` write that row. Every new route that stores untrusted text must write it too, or the reader parses the text as MDX. Courses from `api/admin/courses` and from the seed have no such row and render as MDX on purpose, because their authors are trusted. `snippet` escapes the text of every course before the search dialog shows it as HTML.
 7. **Article import must not reach private addresses.** `assertPublicUrl` checks the first address and every redirect.
 8. **Upload routes check the session and `Content-Length` before they read the body.**
 9. **The Stripe webhook checks the signature, and stores the event id in the same transaction as its changes.** Stripe can send an event twice.
@@ -59,7 +59,7 @@ The tests cover most of these rules. Never weaken a test to make a change pass.
 
 - **`next-auth` is a beta (`5.0.0-beta`).** Its `latest` tag on npm is version 4, which has another API. Do not "update" to it.
 - **The Prisma field names are not the Auth.js names.** `auth.ts` replaces some adapter methods for that reason. Test a sign-in after each change to it or to the `Account` model.
-- **Update `next` in three places together:** `next` and `eslint-config-next` in `app/package.json`, and `next` under `overrides` in `package.json`.
+- **Update `next` and `eslint-config-next` together** in `app/package.json`. Never add `next` to `overrides`: an override wins over `app/package.json`, so an update there would change nothing. Run `npm ls next` to see that only one version is installed.
 - **Update `prisma`, `@prisma/client` and `@prisma/adapter-better-sqlite3` together.**
 - **Add each text to both `en.json` and `hi.json`.**
 
