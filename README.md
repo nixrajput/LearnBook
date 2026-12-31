@@ -23,9 +23,9 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js" alt="Next.js 16">
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React 19">
-  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Prisma-6-2D3748?style=flat-square&logo=prisma" alt="Prisma">
-  <img src="https://img.shields.io/badge/Tests-341_passing-brightgreen?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Prisma-7-2D3748?style=flat-square&logo=prisma" alt="Prisma">
+  <img src="https://img.shields.io/badge/Tests-377_passing-brightgreen?style=flat-square" alt="Tests">
   <img src="https://img.shields.io/github/license/nixrajput/LearnBook?style=flat-square" alt="License">
   <img src="https://img.shields.io/github/stars/nixrajput/LearnBook?style=flat-square" alt="Stars">
 </p>
@@ -117,7 +117,7 @@ Read → Highlight → Flashcard → Review → Remember
 | **Admin Panel**          | User management, course uploads, offer codes, platform analytics. |
 | **CSP Security Headers** | Content Security Policy, X-Frame-Options, Referrer-Policy.        |
 | **Internationalization** | English + Hindi with `next-intl`. Add languages via JSON files.   |
-| **341 Tests**            | Unit, integration, and component tests with Vitest.               |
+| **377 Tests**            | Unit, integration, and component tests with Vitest.               |
 
 ---
 
@@ -143,15 +143,15 @@ Read → Highlight → Flashcard → Review → Remember
 
 ## Screenshots
 
-> **Add screenshots here** - Replace the placeholders below with actual screenshots from your running app.
+The pictures show demo data.
 
-| Dashboard                                    | Reader                                 | Flashcards                                     |
-| -------------------------------------------- | -------------------------------------- | ---------------------------------------------- |
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Reader](docs/screenshots/reader.png) | ![Flashcards](docs/screenshots/flashcards.png) |
+| Dashboard                                    | Reader                                 |
+| -------------------------------------------- | -------------------------------------- |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Reader](docs/screenshots/reader.png) |
 
-| AI Study Session                                     | Knowledge Graph                                          | Admin Panel                          |
-| ---------------------------------------------------- | -------------------------------------------------------- | ------------------------------------ |
-| ![Study Session](docs/screenshots/study-session.png) | ![Knowledge Graph](docs/screenshots/knowledge-graph.png) | ![Admin](docs/screenshots/admin.png) |
+| Flashcards                                     | Admin Panel                          |
+| ---------------------------------------------- | ------------------------------------ |
+| ![Flashcards](docs/screenshots/flashcards.png) | ![Admin](docs/screenshots/admin.png) |
 
 ---
 
@@ -262,7 +262,7 @@ learnbook/
 │       │   ├── flashcards/      # FSRS wrapper, AI card generator
 │       │   └── validators/      # Zod schemas
 │       ├── hooks/               # Custom React hooks
-│       ├── __tests__/           # 41 test files, 341 tests
+│       ├── __tests__/           # 53 test files, 377 tests
 │       └── i18n/                # next-intl configuration
 ├── package.json                 # Root workspace config
 └── README.md
@@ -345,7 +345,7 @@ All scripts run from the **repo root**:
 | `npm run build`       | Production build                             |
 | `npm run lint`        | Run ESLint                                   |
 | `npm run format`      | Format with Prettier                         |
-| `npm test`            | Run Vitest (341 tests)                       |
+| `npm test`            | Run Vitest (377 tests)                       |
 | `npm run db:push`     | Push Prisma schema to database               |
 | `npm run db:generate` | Regenerate Prisma client                     |
 | `npm run db:seed`     | Seed plan configs and sample data            |
@@ -400,7 +400,7 @@ npm run dev
 
 ```bash
 npm test
-# 41 test files, 341 tests - validators, FSRS, AI routing, security patterns, components
+# 53 test files, 377 tests - validators, FSRS, AI routing, security patterns, components
 ```
 
 ---

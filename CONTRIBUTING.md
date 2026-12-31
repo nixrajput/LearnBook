@@ -35,7 +35,7 @@ learnbook/
 │       ├── components/     # React components (ui, reader, flashcards, ai, admin, etc.)
 │       ├── lib/            # Server utilities (ai, auth, content, flashcards, validators)
 │       ├── hooks/          # Custom React hooks
-│       ├── __tests__/      # 41 test files, 341 tests
+│       ├── __tests__/      # 53 test files, 377 tests
 │       └── i18n/           # next-intl configuration
 ├── docs/                   # Documentation and screenshots
 ├── package.json            # Root workspace config
