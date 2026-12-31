@@ -2,6 +2,16 @@
 
 All notable changes to LearnBook are documented here.
 
+## [0.2.7] - 2026-12-31
+
+### Fixed
+
+- Updated `minimatch` and `js-yaml` to versions without known security advisories.
+
+### Changed
+
+- The README shows screenshots of the app, and `docs/architecture.md` describes its parts and data flow.
+
 ## [0.2.6] - 2026-12-27
 
 ### Changed

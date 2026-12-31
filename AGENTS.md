@@ -4,7 +4,7 @@
 
 **LearnBook** is a Next.js app for reading courses, taking notes, reviewing flashcards and studying with AI. It has sign-in through Google and GitHub, paid plans through Stripe, and an admin panel. The data is in one SQLite file, which Prisma reads through the `better-sqlite3` adapter.
 
-The repo is an npm workspace with one package, `app/`. Run every command from the repo root.
+The repo is an npm workspace with one package, `app/`. Run every command from the repo root. [docs/architecture.md](docs/architecture.md) shows the parts, the data flow and the reasons for the main decisions.
 
 | Path | What it does |
 | --- | --- |
